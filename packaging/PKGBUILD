@@ -1,0 +1,26 @@
+pkgname=gg-git-helper
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="AI commit messages and Git help in the terminal"
+arch=('any')
+license=('custom')
+depends=('nodejs>=20' 'git')
+makedepends=('npm')
+
+# Builds from the project folder above this one.
+build() {
+  rm -rf "$srcdir/app"
+  mkdir -p "$srcdir/app"
+  cp -r "$startdir"/../{src,package.json,tsconfig.json} "$srcdir/app/"
+  cd "$srcdir/app"
+  npm install --no-audit --no-fund
+  npm run build
+}
+
+package() {
+  cd "$srcdir/app"
+  install -d "$pkgdir/usr/lib/$pkgname" "$pkgdir/usr/bin"
+  cp -r dist package.json "$pkgdir/usr/lib/$pkgname/"
+  chmod 755 "$pkgdir/usr/lib/$pkgname/dist/gg.js"
+  ln -s "/usr/lib/$pkgname/dist/gg.js" "$pkgdir/usr/bin/gg"
+}
