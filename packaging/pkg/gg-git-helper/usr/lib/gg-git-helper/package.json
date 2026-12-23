@@ -1,0 +1,21 @@
+{
+  "name": "gg-git-helper",
+  "version": "0.2.0",
+  "type": "module",
+  "bin": {
+    "gg": "dist/gg.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/gg.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

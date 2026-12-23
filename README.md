@@ -66,3 +66,35 @@ gg config model llama3.2
 ## Privacy
 
 Diffs, commit history and questions go to your chosen provider. With `ollama` on the default local address they stay on your machine. The secret check catches common patterns only, so review what you commit.
+
+## Install with pacman (Arch, CachyOS)
+
+Remove an `npm link` copy first (`npm unlink -g gg-git-helper`), then:
+
+```sh
+cd packaging
+makepkg -si
+```
+
+The package does not update when you edit the code. Rebuild with `makepkg -sif`. Uninstall with `sudo pacman -R gg-git-helper`.
+
+## Troubleshooting
+
+Common errors come with a hint on what to try next.
+
+| Problem | Fix |
+| --- | --- |
+| Not a Git repository | Go to your project folder, or run `git init` |
+| API key rejected | Check the key variable for your provider |
+| Model not found | `gg config model <id>` |
+| Provider busy or rate limited | Wait, or switch with `gg config provider <name>` |
+| `uv_cwd` or "unable to read current working directory" | Your shell is in a deleted folder; `cd` to the project again |
+
+## Development
+
+```sh
+npm install
+npm run build
+```
+
+GitHub Actions runs the same build on every push and pull request.
