@@ -13,7 +13,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsc && chmod +x dist/gg.js"
+    "build": "tsc && node -e \"require('fs').chmodSync('dist/gg.js', 0o755)\"",
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

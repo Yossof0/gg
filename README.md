@@ -33,21 +33,42 @@ A friendly AI Git helper for your terminal.
 | 🩺 | Test your setup | `gg doctor` |
 | 🔐 | Warnings for common secret files and key formats | built into `gg c` |
 
-## Quick start
+## 📦 Install
+
+Works on Windows, macOS and Linux. You need [Node.js 20+](https://nodejs.org) and [Git](https://git-scm.com/downloads).
 
 ```sh
-npm install && npm run build && npm link
+git clone https://github.com/YOUR_USERNAME/gg.git
+cd gg
+npm install
+npm install -g .
 ```
 
-If `npm link` fails with `EACCES`, run `npm config set prefix ~/.local`, add `~/.local/bin` to your `PATH`, and retry.
+Replace `YOUR_USERNAME` with the repository owner.
 
-Set the key for your provider (fish shown; use `export` in bash or zsh):
+**Permission error (`EACCES`) on macOS or Linux?** Don't use `sudo`. Run `npm config set prefix ~/.local`, add `~/.local/bin` to your `PATH`, and retry.
 
-```fish
-set -Ux GEMINI_API_KEY your-key
-gg doctor
-gg
+**Blocked script on Windows PowerShell?** Use `gg.cmd` instead of `gg`, or run it from Command Prompt.
+
+## 🔑 Set your API key
+
+| Shell | Command |
+| --- | --- |
+| bash, zsh | `export GEMINI_API_KEY=your-key` (add to `~/.bashrc` or `~/.zshrc` to keep it) |
+| fish | `set -Ux GEMINI_API_KEY your-key` |
+| PowerShell | `setx GEMINI_API_KEY "your-key"`, then open a new terminal |
+
+Then run `gg doctor`, and `gg` to open the menu. For other providers, see below.
+
+## 🔄 Update
+
+```sh
+git pull
+npm install
+npm install -g .
 ```
+
+To uninstall: `npm uninstall -g gg-git-helper`.
 
 ## Commands
 
@@ -81,9 +102,9 @@ gg config model llama3.2
 
 Diffs, commit history and questions go to your chosen provider. With `ollama` on the default local address they stay on your machine. The secret check catches common patterns only, so review what you commit.
 
-## Install with pacman (Arch, CachyOS)
+## Optional: pacman package (Arch, CachyOS)
 
-Remove an `npm link` copy first (`npm unlink -g gg-git-helper`), then:
+Uninstall any npm copy first (`npm uninstall -g gg-git-helper`), then:
 
 ```sh
 cd packaging
@@ -111,7 +132,7 @@ npm install
 npm run build
 ```
 
-GitHub Actions runs the same build on every push and pull request.
+GitHub Actions builds on Windows, macOS and Linux on every push and pull request.
 
 ## ⭐ Like it? Give it a star
 

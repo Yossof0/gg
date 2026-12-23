@@ -1,5 +1,5 @@
 const HINTS: [RegExp, string][] = [
-  [/ENOENT.*git|spawnSync git/i, "Git is not installed. Run: sudo pacman -S git"],
+  [/ENOENT.*git|spawnSync git/i, "Git is not installed. Get it from https://git-scm.com/downloads"],
   [/not a git repository/i, "Not a Git repository. Go to your project folder, or run git init."],
   [/does not have any commits|unknown revision|bad revision/i, "There are no commits to compare yet. Make one with gg c."],
   [/git push/i, "The push failed; your commit is saved. Read Git's message above, then try git push."],
