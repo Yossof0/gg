@@ -1,23 +1,37 @@
 <div align="center">
 
-# gg
+# 🚀 gg
 
-**Commit, push and get Git help without leaving your terminal.**
+**Stop naming commits. Start shipping.**
+
+A friendly AI Git helper for your terminal.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-%E2%89%A520-339933?logo=nodedotjs&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-brightgreen)
 ![Providers](https://img.shields.io/badge/AI_providers-5-8A2BE2)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
 </div>
 
-## Features
+## 💡 Why pick gg?
 
-- AI commit messages with retry, edit and push
-- Secret warnings for risky file names and common key formats
-- Git chat that asks before running anything that isn't read-only
-- Branch naming, PR drafts, safe undo and a setup check
-- Automatic retries when a provider is busy
+- **Your AI, your choice.** Gemini, OpenAI, Anthropic, OpenRouter or local Ollama.
+- **You stay in control.** See each commit message before it's used, and confirm any command that isn't read-only.
+- **Lightweight.** No runtime npm packages.
+- **Beginner friendly.** A menu, a chat and plain-language error hints.
+
+## ✨ Features
+
+| | Feature | Command |
+| --- | --- | --- |
+| 📝 | AI commit messages with edit and retry, then push | `gg c` |
+| 💬 | Ask Git questions | `gg ask` |
+| 🌿 | Branch name suggestions | `gg branch` |
+| 🔀 | Pull request drafts | `gg pr` |
+| ↩️ | Undo the last commit, keep your changes | `gg undo` |
+| 🩺 | Test your setup | `gg doctor` |
+| 🔐 | Warnings for common secret files and key formats | built into `gg c` |
 
 ## Quick start
 
@@ -98,3 +112,15 @@ npm run build
 ```
 
 GitHub Actions runs the same build on every push and pull request.
+
+## ⭐ Like it? Give it a star
+
+If `gg` saved you from writing another "fix stuff" commit, a star helps others find it and tells me to keep improving it.
+
+- ⭐ **Star** the repo
+- 🐛 **Open an issue** with bugs or ideas
+- 🤝 **Send a pull request**
+
+## 📄 License
+
+[MIT](LICENSE)

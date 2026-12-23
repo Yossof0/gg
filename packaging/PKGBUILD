@@ -3,7 +3,7 @@ pkgver=0.2.0
 pkgrel=1
 pkgdesc="AI commit messages and Git help in the terminal"
 arch=('any')
-license=('custom')
+license=('MIT')
 depends=('nodejs>=20' 'git')
 makedepends=('npm')
 
@@ -11,7 +11,7 @@ makedepends=('npm')
 build() {
   rm -rf "$srcdir/app"
   mkdir -p "$srcdir/app"
-  cp -r "$startdir"/../{src,package.json,tsconfig.json} "$srcdir/app/"
+  cp -r "$startdir"/../{src,package.json,tsconfig.json,LICENSE} "$srcdir/app/"
   cd "$srcdir/app"
   npm install --no-audit --no-fund
   npm run build
@@ -22,5 +22,6 @@ package() {
   install -d "$pkgdir/usr/lib/$pkgname" "$pkgdir/usr/bin"
   cp -r dist package.json "$pkgdir/usr/lib/$pkgname/"
   chmod 755 "$pkgdir/usr/lib/$pkgname/dist/gg.js"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   ln -s "/usr/lib/$pkgname/dist/gg.js" "$pkgdir/usr/bin/gg"
 }
